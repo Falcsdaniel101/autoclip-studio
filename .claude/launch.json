@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "takecut-browser",
+      "runtimeExecutable": "C:\\Faceless AI Meta\\Editor de Video\\.venv\\Scripts\\python.exe",
+      "runtimeArgs": ["C:\\Faceless AI Meta\\Editor de Video\\app.py", "--browser", "--port", "8765", "--no-open"],
+      "port": 8765
+    }
+  ]
+}

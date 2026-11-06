@@ -1,0 +1,192 @@
+[
+ {
+  "teste": "instalador termina sem erro",
+  "ok": true,
+  "detalhe": "código 0, 25 s"
+ },
+ {
+  "teste": "instalado: _internal/bin/ffmpeg.exe",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: _internal/bin/ffprobe.exe",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: _internal/bin/node.exe",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: _internal/frontend/timeline.html",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: _internal/timeline/engine.cjs",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: licenses/FFmpeg-LICENSE.txt",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: THIRD_PARTY_NOTICES.txt",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "instalado: unins000.exe",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "os dois iniciam ao mesmo tempo",
+  "ok": true,
+  "detalhe": "portas 47821 e 47822"
+ },
+ {
+  "teste": "Ana: FFmpeg do instalador",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\Programs\\AutoClip Studio\\_internal\\bin\\ffmpeg.exe"
+ },
+ {
+  "teste": "Ana: dados na pasta dele",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\users\\Ana\\AppData\\Local\\AutoClip Studio"
+ },
+ {
+  "teste": "Bruno: FFmpeg do instalador",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\Programs\\AutoClip Studio\\_internal\\bin\\ffmpeg.exe"
+ },
+ {
+  "teste": "Bruno: dados na pasta dele",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\users\\Bruno\\AppData\\Local\\AutoClip Studio"
+ },
+ {
+  "teste": "configuração do Ana não aparece no Bruno",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: vídeo processado com transcrição Whisper",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: vídeo na pasta Vídeos dele",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\users\\Ana\\Videos\\AutoClip Studio\\Video do Ana.mp4"
+ },
+ {
+  "teste": "Ana: modelo Whisper baixado na pasta dele",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: log próprio",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: legendas geradas pela transcrição",
+  "ok": true,
+  "detalhe": "11 eventos"
+ },
+ {
+  "teste": "Bruno: vídeo processado com transcrição Whisper",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Bruno: vídeo na pasta Vídeos dele",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\users\\Bruno\\Videos\\AutoClip Studio\\Video do Bruno.mp4"
+ },
+ {
+  "teste": "Bruno: modelo Whisper baixado na pasta dele",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Bruno: log próprio",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Bruno: legendas geradas pela transcrição",
+  "ok": true,
+  "detalhe": "11 eventos"
+ },
+ {
+  "teste": "token do Ana recusado no AutoClip do Bruno",
+  "ok": true,
+  "detalhe": "HTTP 403"
+ },
+ {
+  "teste": "Ana não vê os vídeos do Bruno",
+  "ok": true,
+  "detalhe": "1 vídeo(s)"
+ },
+ {
+  "teste": "Bruno não vê os vídeos da Ana",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "pastas de dados separadas",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: timeline reconstrói a montagem do AutoClip",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "Ana: timeline exporta na mesma pasta",
+  "ok": true,
+  "detalhe": "C:\\Users\\falca\\AppData\\Local\\Temp\\act2u\\users\\Ana\\Videos\\AutoClip Studio\\Video do Ana (editado).mp4"
+ },
+ {
+  "teste": "nenhum caminho do PC de desenvolvimento nos dados",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "atualização instala por cima",
+  "ok": true,
+  "detalhe": "código 0"
+ },
+ {
+  "teste": "atualização troca os arquivos do programa",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "atualização não apaga vídeos nem configurações",
+  "ok": true,
+  "detalhe": "5 arquivo(s) conferido(s)"
+ },
+ {
+  "teste": "depois da atualização o app abre com os dados",
+  "ok": true,
+  "detalhe": ""
+ },
+ {
+  "teste": "desinstalação remove o programa",
+  "ok": true,
+  "detalhe": "código 0"
+ },
+ {
+  "teste": "desinstalação mantém projetos, configurações e vídeos",
+  "ok": true,
+  "detalhe": ""
+ }
+]

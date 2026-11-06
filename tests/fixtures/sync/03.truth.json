@@ -1,0 +1,56 @@
+{
+ "take": "03.mp4",
+ "rate": 0,
+ "words": [
+  {
+   "text": "Wait",
+   "start": 1.1,
+   "end": 1.479
+  },
+  {
+   "text": "Just",
+   "start": 2.379,
+   "end": 2.953
+  },
+  {
+   "text": "wait",
+   "start": 3.003,
+   "end": 3.382
+  },
+  {
+   "text": "Now",
+   "start": 4.882,
+   "end": 5.161
+  },
+  {
+   "text": "do",
+   "start": 5.211,
+   "end": 5.501
+  },
+  {
+   "text": "it",
+   "start": 5.531,
+   "end": 5.855
+  },
+  {
+   "text": "again",
+   "start": 5.885,
+   "end": 6.404
+  },
+  {
+   "text": "again",
+   "start": 6.524,
+   "end": 7.043
+  },
+  {
+   "text": "and",
+   "start": 7.143,
+   "end": 7.497
+  },
+  {
+   "text": "again",
+   "start": 7.537,
+   "end": 8.056
+  }
+ ]
+}

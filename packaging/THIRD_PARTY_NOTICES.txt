@@ -1,0 +1,22 @@
+AutoClip Studio — Made by Daniel Falcão
+Componentes de terceiros incluídos neste instalador (cada um com a sua licença, na pasta "licenses")
+
+FFmpeg 9.0 (ffmpeg.exe, ffprobe.exe e DLLs em _internal\bin)
+  Compilação "win64-gpl-shared" de BtbN/FFmpeg-Builds, licença GNU GPL v3 (licenses\FFmpeg-LICENSE.txt).
+  O AutoClip Studio chama o FFmpeg como programa separado. Código-fonte correspondente:
+    https://github.com/BtbN/FFmpeg-Builds (scripts de compilação e versões das bibliotecas)
+    https://git.ffmpeg.org/ffmpeg.git (código do FFmpeg, ramo release/9.0)
+  Para receber uma cópia do código-fonte, escreva para o distribuidor deste instalador.
+
+Node.js 24 (node.exe em _internal\bin) — licença MIT (licenses\Node-LICENSE.txt). https://nodejs.org
+
+Python 3.10 e bibliotecas empacotadas — PSF License (Python), MIT (faster-whisper, CTranslate2, tokenizers, huggingface_hub,
+  httpx), BSD (numpy, pywebview, PyAV), MIT (onnxruntime), HPND (Pillow), MIT (pythonnet), Apache-2.0 (partes do PyAV/ffmpeg
+  bindings conforme as licenças de cada pacote).
+
+Microsoft Edge WebView2 — componente da Microsoft, instalado pelo instalador oficial dela quando falta no computador.
+
+Fontes (fonts\licenses): Montserrat, Inter, Instrument Serif, Plus Jakarta Sans, Cormorant Garamond — SIL Open Font License 1.1.
+
+Modelos baixados no primeiro uso (não vêm no instalador):
+  Whisper (faster-whisper, Systran) — MIT; alinhamento de palavras (wav2vec2) — Apache-2.0.

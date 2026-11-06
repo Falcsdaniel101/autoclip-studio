@@ -1,0 +1,42 @@
+# --- Python / ambiente (reinstalável: veja README > Recuperar em um computador novo)
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Build do instalador (packaging/build.py recria; build/vendor é baixado à parte)
+build/
+dist/
+node_modules/
+
+# --- Saídas geradas pelos testes e benchmarks (recriadas ao rodar pytest / tools/*.py)
+tests/output_*/
+
+# --- Segredos e dados pessoais: nunca versionar
+.env
+.env.*
+!.env.example
+secrets.json
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+*.cookies
+cookies.txt
+.claude/settings.local.json
+
+# --- Temporários, logs e metadados do sistema
+*.log
+*.tmp
+*.partial.*
+*.part
+*.lnk
+Thumbs.db
+desktop.ini
+.DS_Store

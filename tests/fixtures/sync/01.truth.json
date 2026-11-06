@@ -1,0 +1,61 @@
+{
+ "take": "01.mp4",
+ "rate": 0,
+ "words": [
+  {
+   "text": "I",
+   "start": 0.9,
+   "end": 1.12
+  },
+  {
+   "text": "know",
+   "start": 1.169,
+   "end": 1.449
+  },
+  {
+   "text": "it",
+   "start": 1.499,
+   "end": 1.823
+  },
+  {
+   "text": "You",
+   "start": 3.123,
+   "end": 3.417
+  },
+  {
+   "text": "don't",
+   "start": 3.457,
+   "end": 3.876
+  },
+  {
+   "text": "need",
+   "start": 3.916,
+   "end": 4.246
+  },
+  {
+   "text": "a",
+   "start": 4.276,
+   "end": 4.49
+  },
+  {
+   "text": "gym",
+   "start": 4.52,
+   "end": 4.969
+  },
+  {
+   "text": "to",
+   "start": 5.009,
+   "end": 5.334
+  },
+  {
+   "text": "get",
+   "start": 5.364,
+   "end": 5.718
+  },
+  {
+   "text": "strong",
+   "start": 5.758,
+   "end": 6.466
+  }
+ ]
+}

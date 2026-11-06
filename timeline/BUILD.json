@@ -1,0 +1,9 @@
+{
+  "builtAt": "2026-11-04T13:35:27.240Z",
+  "from": "C:\\Content Factory",
+  "files": {
+    "frontend/timeline/editor.js": "0819561097a2461596c403c88d1fb6c21e5734fcde7d00f9600c0eae14b58da7",
+    "frontend/timeline/editor.css": "d0ee270c9f28c032cdeb432543f5e4c10d8bcbe39552c9f5207755bc3e59beba",
+    "timeline/engine.cjs": "a8a7adf33af041ddd2cf4355b243f36306191f827060f7e107a903d3a0a75f30"
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "take": "02.mp4",
+ "rate": 3,
+ "words": [
+  {
+   "text": "Go",
+   "start": 0.7,
+   "end": 0.885
+  },
+  {
+   "text": "go",
+   "start": 0.885,
+   "end": 1.069
+  },
+  {
+   "text": "go",
+   "start": 1.069,
+   "end": 1.254
+  },
+  {
+   "text": "it's",
+   "start": 1.404,
+   "end": 1.748
+  },
+  {
+   "text": "a",
+   "start": 1.748,
+   "end": 1.908
+  },
+  {
+   "text": "fast",
+   "start": 1.908,
+   "end": 2.322
+  },
+  {
+   "text": "one",
+   "start": 2.322,
+   "end": 2.631
+  },
+  {
+   "text": "we're",
+   "start": 2.751,
+   "end": 3.01
+  },
+  {
+   "text": "doing",
+   "start": 3.01,
+   "end": 3.365
+  },
+  {
+   "text": "it",
+   "start": 3.365,
+   "end": 3.594
+  },
+  {
+   "text": "right",
+   "start": 3.594,
+   "end": 3.878
+  },
+  {
+   "text": "now",
+   "start": 3.878,
+   "end": 4.078
+  }
+ ]
+}

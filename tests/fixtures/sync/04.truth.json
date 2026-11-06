@@ -1,0 +1,66 @@
+{
+ "take": "04.mp4",
+ "rate": 1,
+ "words": [
+  {
+   "text": "If",
+   "start": 0.6,
+   "end": 0.904
+  },
+  {
+   "text": "your",
+   "start": 0.934,
+   "end": 1.284
+  },
+  {
+   "text": "socks",
+   "start": 1.314,
+   "end": 1.847
+  },
+  {
+   "text": "leave",
+   "start": 1.887,
+   "end": 2.311
+  },
+  {
+   "text": "marks",
+   "start": 2.341,
+   "end": 2.845
+  },
+  {
+   "text": "like",
+   "start": 2.875,
+   "end": 3.21
+  },
+  {
+   "text": "this",
+   "start": 3.24,
+   "end": 3.609
+  },
+  {
+   "text": "your",
+   "start": 4.309,
+   "end": 4.658
+  },
+  {
+   "text": "body",
+   "start": 4.688,
+   "end": 5.057
+  },
+  {
+   "text": "is",
+   "start": 5.087,
+   "end": 5.431
+  },
+  {
+   "text": "holding",
+   "start": 5.461,
+   "end": 6.025
+  },
+  {
+   "text": "water",
+   "start": 6.055,
+   "end": 6.449
+  }
+ ]
+}
