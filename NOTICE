@@ -1,0 +1,72 @@
+AutoClip Studio — Third-Party Notices and Credits
+Copyright (c) 2026 Daniel Victor Carloto Falcão
+
+AutoClip Studio's own source code is licensed under the MIT License (see LICENSE).
+This repository also includes or depends on the following third-party components,
+each governed by its own open-source license.
+
+--------------------------------------------------------------------------------
+1. Bundled Fonts (SIL Open Font License 1.1)
+--------------------------------------------------------------------------------
+The font files in `fonts/` remain licensed under the SIL Open Font License,
+Version 1.1 (OFL-1.1), and are NOT relicensed under MIT. Full license texts are
+included in `fonts/licenses/`:
+
+- Cormorant Garamond — Copyright 2015 the Cormorant Project Authors
+  https://github.com/CatharsisFonts/Cormorant
+  License: fonts/licenses/CormorantGaramond-OFL.txt
+
+- Instrument Serif — Copyright 2022 The Instrument Serif Project Authors
+  https://github.com/Instrument/instrument-serif
+  License: fonts/licenses/InstrumentSerif-OFL.txt
+
+- Inter — Copyright (c) 2016 The Inter Project Authors
+  https://github.com/rsms/inter
+  License: fonts/licenses/Inter-OFL.txt
+
+- Montserrat — Copyright 2024 The Montserrat.Git Project Authors
+  https://github.com/JulietaUla/Montserrat.git
+  License: fonts/licenses/Montserrat-OFL.txt
+
+- Plus Jakarta Sans — Copyright 2020 The Plus Jakarta Sans Project Authors
+  https://github.com/tokotype/PlusJakartaSans
+  License: fonts/licenses/PlusJakartaSans-OFL.txt
+
+--------------------------------------------------------------------------------
+2. Multi-Track Timeline Editor Bundle (`timeline/`, `frontend/timeline/`)
+--------------------------------------------------------------------------------
+The multi-track timeline engine and web UI (`timeline/engine.cjs`,
+`frontend/timeline/editor.js`, `frontend/timeline/editor.css`) were adapted from
+the author's Content Factory project (Copyright (c) 2026 Daniel Victor Carloto
+Falcão) and bundle the following permissively licensed open-source libraries:
+
+- React & React DOM — MIT License (https://react.dev)
+- Tailwind CSS v4.3.3 — MIT License (https://tailwindcss.com)
+- Zod — MIT License (https://zod.dev)
+- dotenv — BSD-2-Clause License (https://github.com/motdotla/dotenv)
+- Lucide Icons — ISC License (https://lucide.dev)
+
+--------------------------------------------------------------------------------
+3. External Runtime Dependencies & On-Demand Models (Not Committed to Git)
+--------------------------------------------------------------------------------
+The following tools, libraries, and models are installed or downloaded
+separately by the user and are not committed to this repository:
+
+- FFmpeg / FFprobe — invoked externally as separate CLI executables. If you
+  build the optional Windows installer (`packaging/`), see
+  `packaging/THIRD_PARTY_NOTICES.txt` for details on GPL v3 FFmpeg builds
+  (BtbN/FFmpeg-Builds).
+- Node.js — MIT License (https://nodejs.org), used optionally for the timeline
+  editor engine.
+- Python packages (`requirements.txt` / `requirements-lock.txt`):
+  - faster-whisper (MIT), CTranslate2 (MIT), Silero VAD (MIT)
+  - mcp (Official MCP Python SDK, MIT)
+  - onnxruntime (MIT)
+  - httpx (BSD-3-Clause), NumPy (BSD-3-Clause), pywebview (BSD-3-Clause),
+    PyAV (BSD-3-Clause)
+  - Pillow (MIT-CMU / HPND)
+  - huggingface_hub & tokenizers (Apache-2.0)
+- On-demand models (downloaded on first use, verified via SHA-256 where
+  applicable):
+  - Whisper models via faster-whisper / Systran (MIT)
+  - English CTC word-alignment model wav2vec2 (Apache-2.0)
