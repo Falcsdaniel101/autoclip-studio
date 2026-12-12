@@ -17,6 +17,9 @@ node_modules/
 # --- Saídas geradas pelos testes e benchmarks (recriadas ao rodar pytest / tools/*.py)
 tests/output_*/
 
+# --- Backups locais (nunca versionar)
+.backups/
+
 # --- Segredos e dados pessoais: nunca versionar
 .env
 .env.*
@@ -30,6 +33,7 @@ id_rsa*
 *.cookies
 cookies.txt
 .claude/settings.local.json
+.claude/launch.json
 
 # --- Temporários, logs e metadados do sistema
 *.log

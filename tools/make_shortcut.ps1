@@ -18,9 +18,9 @@
   Cria (também) o atalho no Menu Iniciar (Programas).
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File "C:\Faceless AI Meta\Editor de Video\tools\make_shortcut.ps1"
+  powershell -ExecutionPolicy Bypass -File "C:\path\to\autoclip-studio\tools\make_shortcut.ps1"
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File "C:\Faceless AI Meta\Editor de Video\tools\make_shortcut.ps1" -Desktop
+  powershell -ExecutionPolicy Bypass -File "C:\path\to\autoclip-studio\tools\make_shortcut.ps1" -Desktop
 #>
 [CmdletBinding()]
 param(

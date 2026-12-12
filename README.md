@@ -63,10 +63,10 @@ da pasta mostra "N cenas preservadas". A velocidade do vídeo (Exportação) val
 
 ## Claude (MCP)
 
-Registro (já feito nesta máquina, escopo do usuário):
+Registro (escopo do usuário):
 
 ```bash
-powershell -ExecutionPolicy Bypass -File "C:\Faceless AI Meta\Editor de Video\tools\register_mcp.ps1"
+powershell -ExecutionPolicy Bypass -File "C:\path\to\autoclip-studio\tools\register_mcp.ps1"
 ```
 
 Verificar: `claude mcp get autoclip-studio` (deve mostrar "Connected") ou `/mcp` dentro do Claude Code.
@@ -118,8 +118,7 @@ Equivalência com o app de referência (EVA) e limitações conhecidas: [docs/CO
 | `tools/` | scripts de apoio: gerar vídeos de teste, benchmark de sincronia, registrar o MCP, ícone, atalho |
 | `tests/` | testes (pytest); `tests/fixtures/` = vídeos de teste sintéticos (voz do Windows), `tests/golden/` = saídas de referência |
 | `packaging/` | geração do instalador (ver `packaging/README.md`) |
-| `docs/` | `MCP.md` (guia do servidor MCP) e `CORRESPONDENCIA.md` |
-| `.backups/` | instantâneos .zip do código antes das versões v2 e v3 |
+| `docs/` | `MCP.md` (guia do servidor MCP), `CORRESPONDENCIA.md` e capturas em `screenshots/` |
 | `requirements.txt` / `requirements-lock.txt` | dependências mínimas / versões exatas do ambiente que funciona |
 
 ## Variáveis de ambiente
@@ -135,7 +134,8 @@ A chave da AssemblyAI (opcional) é digitada no app e guardada com DPAPI do Wind
 2. Baixe o código e crie o ambiente:
 
    ```bash
-   git clone https://github.com/Falcsdaniel101/autoclip-studio.git "C:\Faceless AI Meta\Editor de Video"
+   git clone https://github.com/Falcsdaniel101/autoclip-studio.git "C:\path\to\autoclip-studio"
+   cd "C:\path\to\autoclip-studio"
    ```
 
    ```bash

@@ -30,7 +30,7 @@ natural (take2 antes de take10).
 ## Requisitos
 
 - Windows 10 ou 11.
-- AutoClip Studio em `C:\Faceless AI Meta\Editor de Video` com o ambiente `.venv` (Python 3.10). O SDK oficial `mcp` 2.3.0 já vem
+- AutoClip Studio em `C:\path\to\autoclip-studio` (pasta onde você clonou o repositório) com o ambiente `.venv` (Python 3.10). O SDK oficial `mcp` 2.3.0 já vem
   instalado nesse ambiente; não é preciso instalar nada.
 - FFmpeg no PATH (o mesmo exigido pelo aplicativo).
 - Claude Code instalado e no PATH. Confira com:
@@ -44,7 +44,7 @@ claude --version
 ### Opção 1: script (recomendado)
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Faceless AI Meta\Editor de Video\tools\register_mcp.ps1"
+powershell -ExecutionPolicy Bypass -File "C:\path\to\autoclip-studio\tools\register_mcp.ps1"
 ```
 
 O script:
@@ -66,7 +66,7 @@ Parâmetros opcionais:
 ### Opção 2: comando manual
 
 ```powershell
-claude mcp add --scope user autoclip-studio -e PYTHONUTF8=1 -- "C:\Faceless AI Meta\Editor de Video\.venv\Scripts\python.exe" "C:\Faceless AI Meta\Editor de Video\mcp_server.py"
+claude mcp add --scope user autoclip-studio -e PYTHONUTF8=1 -- "C:\path\to\autoclip-studio\.venv\Scripts\python.exe" "C:\path\to\autoclip-studio\mcp_server.py"
 ```
 
 - `--scope` (ou `-s`) aceita `local`, `user` ou `project`. Sem ele o Claude Code usa `local` (só este projeto);
@@ -83,7 +83,7 @@ claude mcp add --scope user autoclip-studio -e PYTHONUTF8=1 -- "C:\Faceless AI M
 1. Teste a instalação, sem o Claude Code:
 
    ```powershell
-   & "C:\Faceless AI Meta\Editor de Video\.venv\Scripts\python.exe" "C:\Faceless AI Meta\Editor de Video\mcp_server.py" --check
+   & "C:\path\to\autoclip-studio\.venv\Scripts\python.exe" "C:\path\to\autoclip-studio\mcp_server.py" --check
    ```
 
    Saída esperada: `AutoClip Studio MCP 2.0.0: 22 ferramentas OK` e o estado do serviço.

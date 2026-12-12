@@ -427,7 +427,7 @@ def test_docs_cover_every_tool_and_the_registration_commands():
     for name in EXPECTED_TOOLS:
         assert f"`{name}" in doc, name
     assert ('claude mcp add --scope user autoclip-studio -e PYTHONUTF8=1 -- '
-            '"C:\\Faceless AI Meta\\Editor de Video\\.venv\\Scripts\\python.exe" "C:\\Faceless AI Meta\\Editor de Video\\mcp_server.py"') in doc
+            '"C:\\path\\to\\autoclip-studio\\.venv\\Scripts\\python.exe" "C:\\path\\to\\autoclip-studio\\mcp_server.py"') in doc
     for cmd in ("claude mcp list", "claude mcp get autoclip-studio", "claude mcp remove autoclip-studio",
                 "register_mcp.ps1", "mcp_allowed_roots", "--check"):
         assert cmd in doc, cmd

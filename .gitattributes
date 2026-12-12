@@ -1,0 +1,3 @@
+# Keep pre-built timeline bundle files byte-identical across platforms (verified against timeline/BUILD.json)
+frontend/timeline/* -text
+timeline/engine.cjs -text

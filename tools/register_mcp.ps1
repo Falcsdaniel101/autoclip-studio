@@ -22,7 +22,7 @@
   Caminho do executável do Claude Code (padrão: o comando "claude" encontrado no PATH).
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File "C:\Faceless AI Meta\Editor de Video\tools\register_mcp.ps1"
+  powershell -ExecutionPolicy Bypass -File "C:\path\to\autoclip-studio\tools\register_mcp.ps1"
 #>
 [CmdletBinding()]
 param(
