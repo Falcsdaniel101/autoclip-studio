@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**AutoClip Studio** is a local, offline-first short-form video editor for Windows with a built-in **MCP server for Claude**. Drop folders of raw takes and turn each folder into a finished MP4: automatic pause removal, local Whisper transcription, word-aligned dynamic captions, emoji headlines, CTA overlays, rotating transitions, pitch-preserving speed adjustment, and hardware-accelerated export (AMD AMF / NVIDIA NVENC / Intel QSV / `libx264`).
+**AutoClip Studio** is a local, offline-first short-form video editor for Windows with a built-in **MCP server for AI coding agents (Claude Code, Codex and other MCP clients)**. Drop folders of raw takes and turn each folder into a finished MP4: automatic pause removal, local Whisper transcription, word-aligned dynamic captions, emoji headlines, CTA overlays, rotating transitions, pitch-preserving speed adjustment, and hardware-accelerated export (AMD AMF / NVIDIA NVENC / Intel QSV / `libx264`).
 
 ---
 
@@ -27,15 +27,15 @@
 - **Multi-track timeline editor**: post-processing timeline UI (`Edit on the timeline`) powered by a local Node.js engine for fine-grained edits.
 - **Hardware-accelerated export**: auto-detects AMD AMF, NVIDIA NVENC, Intel QSV, or Windows Media Foundation with reliable fallback to `libx264`, and validates every output with `ffprobe` before finalizing.
 
-## Claude Integration (MCP Server)
+## AI Coding Agents Integration (MCP Server)
 
-AutoClip Studio includes a native **Model Context Protocol (MCP)** server (`mcp_server.py`, built on the official Python `mcp` SDK over `stdio`) exposing **23 structured tools** so Claude Code can operate the editor in natural language:
+AutoClip Studio includes a native **Model Context Protocol (MCP)** server (`mcp_server.py`, built on the official Python `mcp` SDK over `stdio`) for AI coding agents (Claude Code, Codex, and other MCP clients), exposing **23 structured tools** to operate the editor in natural language:
 
 - Inspect app status, settings, profiles, queued folders, active/past jobs, job logs, and rendered outputs.
 - Create or update per-avatar profiles, assign folder languages/overrides, and render live PNG previews with safe-zone conflict detection.
 - Queue, monitor, cancel, or retry batch processing jobs.
 
-The MCP server talks to the same token-authenticated local HTTP backend (`127.0.0.1`) used by the desktop and browser UIs, so changes made by Claude appear live in the window. Security guardrails enforce a strict directory allowlist (`mcp_allowed_roots`, resolved with `realpath`), never modify source takes or overwrite exported videos, never execute arbitrary shell commands, and never expose API keys to the model.
+The MCP server talks to the same token-authenticated local HTTP backend (`127.0.0.1`) used by the desktop and browser UIs, so changes made by an MCP client appear live in the window. Security guardrails enforce a strict directory allowlist (`mcp_allowed_roots`, resolved with `realpath`), never modify source takes or overwrite exported videos, never execute arbitrary shell commands, and never expose API keys to the model.
 
 Register in Claude Code (Windows PowerShell):
 
