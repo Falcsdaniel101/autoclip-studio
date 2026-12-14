@@ -16,6 +16,7 @@ node_modules/
 
 # --- Saídas geradas pelos testes e benchmarks (recriadas ao rodar pytest / tools/*.py)
 tests/output_*/
+packaging/resultado-teste-dois-usuarios.json
 
 # --- Backups locais (nunca versionar)
 .backups/
