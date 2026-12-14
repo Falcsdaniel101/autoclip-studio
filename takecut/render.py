@@ -6,6 +6,7 @@ import hashlib
 import os
 import re
 import shutil
+import time
 import uuid
 from pathlib import Path
 from typing import TYPE_CHECKING, Callable, Iterable, Sequence
@@ -131,14 +132,49 @@ def _av_durations(path: Path) -> tuple[float | None, float | None]:
 
 
 def _tmp_name(p: Path) -> Path:
-    return p.with_name(p.stem + ".tmp" + p.suffix)
+    return p.with_name(f"{p.stem}.tmp.{os.getpid()}.{uuid.uuid4().hex[:6]}{p.suffix}")
 
 
 def _unlink(p: Path) -> None:
+    for i in range(8):
+        try:
+            p.unlink()
+            return
+        except FileNotFoundError:
+            return
+        except PermissionError:
+            if i == 7:
+                return
+            time.sleep(0.08 * (i + 1))
+        except OSError:
+            return
+
+
+def _replace(src: Path, dst: Path, attempts: int = 50) -> None:
+    """Windows-safe atomic replace with retry for transient antivirus/indexer locks (WinError 32/5)."""
+    last_exc: BaseException | None = None
+    for i in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError as exc:
+            last_exc = exc
+            time.sleep(0.06 if i < 10 else (0.14 if i < 30 else 0.25))
+        except OSError as exc:
+            if getattr(exc, "winerror", None) in (5, 32, 33):
+                last_exc = exc
+                time.sleep(0.06 if i < 10 else (0.14 if i < 30 else 0.25))
+            else:
+                raise
+    # Fallback seguro: se o antivírus mantiver bloqueio de exclusão em `src` mas permitir leitura, copia para `dst`
     try:
-        p.unlink()
-    except OSError:
-        pass
+        shutil.copy2(src, dst)
+        _unlink(src)
+        return
+    except Exception:
+        if last_exc is not None:
+            raise last_exc
+        raise
 
 
 def _graph_args(graph: str, work_dir: Path, stem: str) -> tuple[list[str], Path | None]:
@@ -486,7 +522,7 @@ def render_intermediate(take: TakeInfo, keep: list[Segment], audio48: Path, out_
     finally:
         if script is not None:
             _unlink(script)
-    os.replace(tmp, out_mkv)
+    _replace(tmp, out_mkv)
     real = _probe_duration(out_mkv)
     target = sum(max(0.0, s.end - s.start) for s in keep)
     if abs(real - expected) > 1.0 / F + 0.02:
@@ -832,7 +868,7 @@ def render_final(clips: list[Path], tl: "Timeline", out_path: Path, *, fmt: Form
     except ExportError:
         _unlink(tmp)
         raise
-    os.replace(tmp, out_path)
+    _replace(tmp, out_path)
     log(f"Vídeo exportado com {used} ({validation['duration']:.2f} s).", "success")
     return {"encoder": used, "duration": validation["duration"], "validation": validation}
 
@@ -928,7 +964,7 @@ def extract_frame(take_path: Path, at_s: float, out_png: Path, fmt: FormatSettin
                 raise
             continue
         if tmp.exists() and tmp.stat().st_size > 0:
-            os.replace(tmp, out_png)
+            _replace(tmp, out_png)
             return out_png
     raise ProcessingError("Não foi possível extrair um quadro do vídeo.", code="no_frame")
 
@@ -948,7 +984,7 @@ def _neutral_background(work_dir: Path, W: int, H: int) -> Path:
     img = np.clip(base + glow, 0, 255).astype(np.uint8)
     tmp = p.with_name(p.stem + ".tmp.png")
     Image.fromarray(img, "RGB").save(tmp)
-    os.replace(tmp, p)
+    _replace(tmp, p)
     return p
 
 
@@ -983,7 +1019,7 @@ def render_preview(out_png: Path, canvas, *, work_dir: Path, background_png: Pat
         run_ffmpeg(args, cwd=work_dir, what="Pré-visualização")
         if not tmp.exists() or tmp.stat().st_size == 0:
             raise ProcessingError("A pré-visualização não foi gerada.", code="preview_failed")
-        os.replace(tmp, out_png)
+        _replace(tmp, out_png)
     finally:
         _unlink(tmp)
     return out_png

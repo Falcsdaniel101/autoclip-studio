@@ -9,6 +9,7 @@ import signal
 import subprocess
 import threading
 import time
+import uuid
 from collections import deque
 from pathlib import Path
 from typing import Callable
@@ -101,15 +102,48 @@ def _out_args(tmp48: Path, tmp16: Path) -> list[str]:
 
 
 def _tmp(p: Path) -> Path:
-    return p.with_name(p.stem + ".tmp" + p.suffix)
+    return p.with_name(f"{p.stem}.tmp.{os.getpid()}.{uuid.uuid4().hex[:6]}{p.suffix}")
+
+
+def _replace(src: Path, dst: Path, attempts: int = 50) -> None:
+    last_exc: BaseException | None = None
+    for i in range(attempts):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError as exc:
+            last_exc = exc
+            time.sleep(0.06 if i < 10 else (0.14 if i < 30 else 0.25))
+        except OSError as exc:
+            if getattr(exc, "winerror", None) in (5, 32, 33):
+                last_exc = exc
+                time.sleep(0.06 if i < 10 else (0.14 if i < 30 else 0.25))
+            else:
+                raise
+    try:
+        shutil.copy2(src, dst)
+        _cleanup(src)
+        return
+    except Exception:
+        if last_exc is not None:
+            raise last_exc
+        raise
 
 
 def _cleanup(*paths: Path) -> None:
     for p in paths:
-        try:
-            p.unlink()
-        except OSError:
-            pass
+        for i in range(6):
+            try:
+                p.unlink()
+                break
+            except FileNotFoundError:
+                break
+            except PermissionError:
+                if i == 5:
+                    break
+                time.sleep(0.08 * (i + 1))
+            except OSError:
+                break
 
 
 def chain_latency_samples(chain: str) -> int:
@@ -146,8 +180,8 @@ def _run_two_outputs(inputs: list[str], graph: str, out48: Path, out16: Path, *,
         for t in (tmp48, tmp16):
             if not t.exists() or t.stat().st_size <= 44:
                 raise ProcessingError(f"{what}: arquivo de áudio vazio", code="audio_empty")
-        os.replace(tmp48, out48)
-        os.replace(tmp16, out16)
+        _replace(tmp48, out48)
+        _replace(tmp16, out16)
     except BaseException:
         _cleanup(tmp48, tmp16)
         raise
